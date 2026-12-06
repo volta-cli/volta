@@ -116,4 +116,18 @@ END_CARGO_TOML
   [ "$status" -eq 1 ]
 }
 
+@test "upgrade_is_ok detects the same version in a path with spaces" {
+  install_dir="$BATS_TEST_TMPDIR/volta home"
+  mkdir -p "$install_dir/bin"
+  printf '#!/usr/bin/env bash\necho "volta 2.0.0"\n' > "$install_dir/bin/volta"
+  chmod +x "$install_dir/bin/volta"
+
+  run upgrade_is_ok "2.0.0" "$install_dir" false
+  [ "$status" -eq 1 ]
+  [[ "$output" == *"Version 2.0.0 already installed"* ]]
+
+  run upgrade_is_ok "2.1.0" "$install_dir" false
+  [ "$status" -eq 0 ]
+}
+
 # TODO: test creating symlinks

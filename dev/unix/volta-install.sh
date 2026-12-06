@@ -108,7 +108,7 @@ upgrade_is_ok() {
   fi
 
   if [[ -n "$install_dir" && -x "$volta_bin" ]]; then
-    local prev_version="$( ($volta_bin --version 2>/dev/null || echo 0.1) | sed -E 's/^.*([0-9]+\.[0-9]+\.[0-9]+).*$/\1/')"
+    local prev_version="$( ("$volta_bin" --version 2>/dev/null || echo 0.1) | sed -E 's/^.*([0-9]+\.[0-9]+\.[0-9]+).*$/\1/')"
     # if this is a local dev install, skip the equality check
     # if installing the same version, this is a no-op
     if [ "$is_dev_install" != "true" ] && [ "$prev_version" == "$will_install_version" ]; then
