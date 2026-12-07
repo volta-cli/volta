@@ -330,7 +330,8 @@ download_release() {
 
   info 'Fetching' "archive for $pretty_os_name, version $version"
   # store the downloaded archive in a temporary directory
-  local download_dir="$(mktemp -d)"
+  local download_dir
+  download_dir="$(mktemp -d)" || return $?
   download_release_from_repo "$version" "$os_info" "$download_dir"
 }
 
