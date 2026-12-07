@@ -40,6 +40,24 @@ END_CARGO_TOML
   diff <(echo "$output") <(echo "$expected_output")
 }
 
+@test "download_release stops when mktemp fails" {
+  uname() {
+    case "$1" in
+      -s) echo Linux ;;
+      -m) echo x86_64 ;;
+    esac
+  }
+  mktemp() { return 27; }
+  download_release_from_repo() {
+    echo "download unexpectedly started"
+    return 0
+  }
+
+  run download_release 2.0.0
+  [ "$status" -eq 27 ]
+  [[ "$output" != *"download unexpectedly started"* ]]
+}
+
 # linux
 @test "parse_os_info - linux" {
   expected_output="linux"
